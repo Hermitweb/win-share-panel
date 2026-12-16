@@ -323,7 +323,7 @@ public class UsersViewModelTests
 
         await vm.LoadMatrixAsync();
 
-        Assert.Equal(1, vm.MatrixShares.Count);
+        Assert.Single(vm.MatrixShares);
         Assert.Equal("pub", vm.MatrixShares[0].name);
         Assert.Equal(3, vm.MatrixAccounts.Count); // alice, bob, devs
         Assert.Equal(MatrixAccess.Full, vm.MatrixData["pub"]["alice"]);

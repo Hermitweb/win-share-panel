@@ -112,21 +112,21 @@ public class TrendSamplerTests
     }
 
     [Fact]
-    public void SystemServiceTrendSource_NonRunningService_ReturnsNull()
+    public async Task SystemServiceTrendSource_NonRunningService_ReturnsNull()
     {
         var svc = new FakeSystemService(ServiceState.Stopped);
         var source = new SystemServiceTrendSource(svc, nowMs: () => 42);
-        var p = source.GetSampleAsync().GetAwaiter().GetResult();
+        var p = await source.GetSampleAsync();
         Assert.Null(p);
         Assert.Equal(1, svc.StatCalls);
     }
 
     [Fact]
-    public void SystemServiceTrendSource_Running_ReturnsPoint()
+    public async Task SystemServiceTrendSource_Running_ReturnsPoint()
     {
         var svc = new FakeSystemService(ServiceState.Running, activeSessions: 7, openFiles: 2);
         var source = new SystemServiceTrendSource(svc, nowMs: () => 42);
-        var p = source.GetSampleAsync().GetAwaiter().GetResult();
+        var p = await source.GetSampleAsync();
         Assert.NotNull(p);
         Assert.Equal(42, p!.ts);
         Assert.Equal(7, p.sessions);
@@ -134,11 +134,11 @@ public class TrendSamplerTests
     }
 
     [Fact]
-    public void SystemServiceTrendSource_ServiceThrows_ReturnsNull()
+    public async Task SystemServiceTrendSource_ServiceThrows_ReturnsNull()
     {
         var svc = new FakeSystemService(ServiceState.Running, ex: new Exception("powershell down"));
         var source = new SystemServiceTrendSource(svc, nowMs: () => 1);
-        Assert.Null(source.GetSampleAsync().GetAwaiter().GetResult());
+        Assert.Null(await source.GetSampleAsync());
     }
 
     sealed class FakeSystemService : ISystemService
