@@ -37,19 +37,19 @@ public class ProtocolConfigCardViewModelTests
     }
 
     [Fact]
-    public void 服务缺席时整卡降级_命令报降级说明()
+    public async Task 服务缺席时整卡降级_命令报降级说明()
     {
         var vm = new NfsConfigCardViewModel(null, advancedMode: true);
         Assert.NotNull(vm.DegradedNote);
         Assert.Null(vm.Capabilities);
-        vm.LoadAsync().Wait();
+        await vm.LoadAsync();
         Assert.Equal(vm.DegradedNote, vm.Error);
-        vm.SaveAsync().Wait();
+        await vm.SaveAsync();
         Assert.Equal(vm.DegradedNote, vm.Error);
     }
 
     [Fact]
-    public void 保存合并语义_未改字段保留服务器现值()
+    public async Task 保存合并语义_未改字段保留服务器现值()
     {
         var (svc, adapters) = StubProtocolService.BuildAllInstalled();
         var current = new NfsServerConfig
@@ -68,10 +68,10 @@ public class ProtocolConfigCardViewModelTests
         };
         adapters[Protocol.Nfs].ConfigSource = current;
         var vm = new NfsConfigCardViewModel(svc, advancedMode: true);
-        vm.LoadAsync().Wait();
+        await vm.LoadAsync();
         Assert.Equal(240, vm.TcpTimeout); // 服务器值回填镜像
         vm.DirectoryCacheExpiry = 120;    // 只改一项
-        vm.SaveAsync().Wait();
+        await vm.SaveAsync();
         Assert.Null(vm.Error);
         Assert.Equal("已保存", vm.Success);
         var written = Assert.IsType<NfsServerConfig>(adapters[Protocol.Nfs].LastSetConfig);
@@ -83,14 +83,14 @@ public class ProtocolConfigCardViewModelTests
     }
 
     [Fact]
-    public void 预设应用_枚举字面量收敛到枚举_失败值保留现值()
+    public async Task 预设应用_枚举字面量收敛到枚举_失败值保留现值()
     {
         var (svc, adapters) = StubProtocolService.BuildAllInstalled();
         adapters[Protocol.Smb].ConfigSource = new SmbServerConfig();
         var vm = new SmbConfigCardViewModel(svc, advancedMode: true);
-        vm.LoadAsync().Wait();
+        await vm.LoadAsync();
         var preset = ProtocolPresets.Smb.First(p => p.Id == "smb-perf");
-        vm.ApplyPresetAsync(preset).Wait();
+        await vm.ApplyPresetAsync(preset);
         var written = Assert.IsType<SmbServerConfig>(adapters[Protocol.Smb].LastSetConfig);
         // 契约枚举域内字面量正常收敛
         Assert.Equal(2048, written.maxWorkItems);
@@ -98,16 +98,16 @@ public class ProtocolConfigCardViewModelTests
     }
 
     [Fact]
-    public void 预设应用_枚举域外字面量跳过该字段不写脏值()
+    public async Task 预设应用_枚举域外字面量跳过该字段不写脏值()
     {
         var (svc, adapters) = StubProtocolService.BuildAllInstalled();
         var current = new SmbServerConfig { requestCompression = RequestCompression.Require };
         adapters[Protocol.Smb].ConfigSource = current;
         var vm = new SmbConfigCardViewModel(svc, advancedMode: true);
-        vm.LoadAsync().Wait();
+        await vm.LoadAsync();
         // 「性能优先」预设含 requestCompression=OptimizeForSpeed（不在契约枚举域内）→ 跳过，保留现值
         var preset = ProtocolPresets.Smb.First(p => p.Id == "smb-perf");
-        vm.ApplyPresetAsync(preset).Wait();
+        await vm.ApplyPresetAsync(preset);
         var written = Assert.IsType<SmbServerConfig>(adapters[Protocol.Smb].LastSetConfig);
         Assert.Equal(RequestCompression.Require, written.requestCompression);
     }
@@ -115,14 +115,14 @@ public class ProtocolConfigCardViewModelTests
     // v2.3：选预设后下方字段按预设勾上——预设值进入下发参数（下发成功后重载读回=预设），
     // 且立即回填镜像（Config=merged + 重绑）保证表单即时响应
     [Fact]
-    public void 预设应用_预设值进入下发参数且成功提示()
+    public async Task 预设应用_预设值进入下发参数且成功提示()
     {
         var (svc, adapters) = StubProtocolService.BuildAllInstalled();
         adapters[Protocol.Smb].ConfigSource = new SmbServerConfig();
         var vm = new SmbConfigCardViewModel(svc, advancedMode: true);
-        vm.LoadAsync().Wait();
+        await vm.LoadAsync();
         var preset = ProtocolPresets.Smb.First(p => p.Id == "smb-sec-hardened");
-        vm.ApplyPresetAsync(preset).Wait();
+        await vm.ApplyPresetAsync(preset);
         var written = Assert.IsType<SmbServerConfig>(adapters[Protocol.Smb].LastSetConfig);
         Assert.False(written.enableSMB1Protocol);          // 安全加固：SMB1 关
         Assert.True(written.enableSMB2Protocol);           // SMB2 开
@@ -133,30 +133,30 @@ public class ProtocolConfigCardViewModelTests
     }
 
     [Fact]
-    public void 服务控制_重启计数且成功文案对齐()
+    public async Task 服务控制_重启计数且成功文案对齐()
     {
         var (svc, adapters) = StubProtocolService.BuildAllInstalled();
         adapters[Protocol.Ftp].ConfigSource = new FtpServerConfig();
         var vm = new FtpConfigCardViewModel(svc, advancedMode: true);
-        vm.LoadAsync().Wait();
-        vm.RestartAsync().Wait();
+        await vm.LoadAsync();
+        await vm.RestartAsync();
         Assert.Equal(1, adapters[Protocol.Ftp].RestartCalls);
         Assert.Equal("FTP 服务已重启", vm.Success);
     }
 
     [Fact]
-    public void 保存失败_错误面文案且重试可恢复()
+    public async Task 保存失败_错误面文案且重试可恢复()
     {
         var (svc, adapters) = StubProtocolService.BuildAllInstalled();
         adapters[Protocol.Webdav].ConfigSource = new WebdavServerConfig();
         adapters[Protocol.Webdav].ThrowOnSet = new InvalidOperationException("IIS 锁定写入失败");
         var vm = new WebdavConfigCardViewModel(svc, advancedMode: true);
-        vm.LoadAsync().Wait();
-        vm.SaveAsync().Wait();
+        await vm.LoadAsync();
+        await vm.SaveAsync();
         // v2.2.0：ErrorText 人话化（IIS 规则命中）
         Assert.StartsWith("保存协议配置失败：IIS 配置异常", vm.Error);
         adapters[Protocol.Webdav].ThrowOnSet = null;
-        vm.SaveAsync().Wait();
+        await vm.SaveAsync();
         Assert.Equal("已保存", vm.Success);
     }
 
@@ -173,15 +173,15 @@ public class ProtocolConfigCardViewModelTests
     }
 
     [Fact]
-    public void 停止态判定_驱动启停按钮显隐()
+    public async Task 停止态判定_驱动启停按钮显隐()
     {
         var (svc, adapters) = StubProtocolService.BuildAllInstalled();
         adapters[Protocol.Smb].ServiceSource = new ServiceStatus { name = "LanmanServer", status = ServiceState.Stopped, startType = "Automatic" };
         adapters[Protocol.Smb].ConfigSource = new SmbServerConfig();
         var vm = new SmbConfigCardViewModel(svc, advancedMode: true);
-        vm.LoadAsync().Wait();
+        await vm.LoadAsync();
         Assert.True(vm.IsServiceStopped);
-        vm.StartAsync().Wait(); // stopped 态经 restart 达成启动
+        await vm.StartAsync(); // stopped 态经 restart 达成启动
         Assert.Equal(1, adapters[Protocol.Smb].RestartCalls);
     }
 }
