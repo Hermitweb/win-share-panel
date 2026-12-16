@@ -237,7 +237,7 @@ export default function FirstRunGuide({ open, onClose }: FirstRunGuideProps) {
         </div>
       )}
 
-      {err && <Alert type="error" showIcon className="mt-4" message={err} />}
+      {err && <Alert type="error" showIcon className="mt-4" title={err} />}
 
       <div className="flex justify-between mt-6">
         <Button type="text" onClick={onClose}>

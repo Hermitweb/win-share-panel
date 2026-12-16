@@ -98,7 +98,7 @@ export default function SettingsTransferCard() {
         <Alert
           type="error"
           showIcon
-          message="操作失败"
+          title="操作失败"
           description={<div className="text-xs break-all">{error}</div>}
         />
       )}
@@ -107,7 +107,7 @@ export default function SettingsTransferCard() {
         <Alert
           type="success"
           showIcon
-          message={`已应用 ${applied.length} 项设置`}
+          title={`已应用 ${applied.length} 项设置`}
           description={<div className="text-xs break-all">生效字段：{applied.join('、')}</div>}
         />
       )}

@@ -192,7 +192,7 @@ export default function OsCompatCard() {
           className="mt-2"
           type="info"
           showIcon
-          message="本机无法使用 FTP/WebDAV：设置页对应面板将保持安装引导降级态，SMB 共享不受影响。"
+          title="本机无法使用 FTP/WebDAV：设置页对应面板将保持安装引导降级态，SMB 共享不受影响。"
         />
       )}
       {!psOk && (
@@ -200,7 +200,7 @@ export default function OsCompatCard() {
           className="mt-2"
           type="error"
           showIcon
-          message="PowerShell 可执行文件缺失（5.1 与 7.x 的真实路径都不存在），所有依赖 PowerShell 的功能不可用"
+          title="PowerShell 可执行文件缺失（5.1 与 7.x 的真实路径都不存在），所有依赖 PowerShell 的功能不可用"
           description={
             <Space direction="vertical" size={4}>
               <Button

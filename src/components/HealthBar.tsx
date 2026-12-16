@@ -91,7 +91,7 @@ export default function HealthBar() {
       showIcon
       type="error"
       banner
-      message={message}
+      title={message}
       description={description}
       className="rounded-none border-x-0 border-t-0"
     />

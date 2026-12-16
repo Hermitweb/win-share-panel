@@ -87,7 +87,7 @@ export default function ProtocolCapabilityBanner({ protocol, refreshOnMount = fa
         type="info"
         showIcon
         className="mb-3"
-        message={`${proto.toUpperCase()} 协议未安装`}
+        title={`${proto.toUpperCase()} 协议未安装`}
         description={
           <div>
             <div className="text-sm">{cap.installHint}</div>
@@ -131,7 +131,7 @@ export default function ProtocolCapabilityBanner({ protocol, refreshOnMount = fa
       type="info"
       showIcon
       className="mb-3"
-      message={`检测到 ${uninstalled.length} 个协议未安装`}
+      title={`检测到 ${uninstalled.length} 个协议未安装`}
       description={
         <Space direction="vertical" size={6}>
           {uninstalled.map((p) => {

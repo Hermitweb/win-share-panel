@@ -76,7 +76,7 @@ export default function UpdateChecker() {
         <Alert
           type="error"
           showIcon
-          message="操作失败"
+          title="操作失败"
           description={<div className="text-xs break-all">{error}</div>}
         />
       )}
@@ -91,7 +91,7 @@ export default function UpdateChecker() {
         <Alert
           type="warning"
           showIcon
-          message="检查更新失败"
+          title="检查更新失败"
           description={
             <div className="text-xs">
               <div className="break-all">{result.reason}</div>

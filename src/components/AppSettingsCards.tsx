@@ -192,7 +192,7 @@ export function AutoStartCard() {
         <Alert
           type="error"
           showIcon
-          message={`读取开机自启状态失败：${(error as Error).message}`}
+          title={`读取开机自启状态失败：${(error as Error).message}`}
           action={
             <Button size="small" onClick={reload}>
               重试
@@ -446,7 +446,7 @@ export function FirewallCard() {
         <Alert
           type="error"
           showIcon
-          message={`读取组内规则失败：${(error as Error).message}`}
+          title={`读取组内规则失败：${(error as Error).message}`}
           action={
             <Button size="small" onClick={reload}>
               重试
@@ -591,7 +591,7 @@ export function SecurityCard() {
         <Alert
           type="error"
           showIcon
-          message={`体检失败：${(error as Error).message}`}
+          title={`体检失败：${(error as Error).message}`}
           action={
             <Button size="small" onClick={reload}>
               重试
@@ -610,7 +610,7 @@ export function SecurityCard() {
             <Alert
               type="success"
               showIcon
-              message={`未发现空口令 / 密码永不过期 / 超 180 天未修改的账号（共检查 ${data.checked} 个启用账号）`}
+              title={`未发现空口令 / 密码永不过期 / 超 180 天未修改的账号（共检查 ${data.checked} 个启用账号）`}
             />
           ) : (
             <>
