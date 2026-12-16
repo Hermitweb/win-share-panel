@@ -4,6 +4,23 @@
 
 ## [Unreleased]
 
+## [1.5.3] - 2026-12-17
+
+### 🔒 安全 / Security
+
+- **升级 PowerShell SDK 至 7.5.13**，修复传递依赖 `System.Security.Cryptography.Xml` / `Pkcs` 9.0.1 的已知高危漏洞（7 个 GHSA 通告，`NU1903`）。加密依赖随之解析为 9.0.22（修复版），`NU1903` 归零。
+- 修正 `WinShare.Core.csproj` 的 HintPath 拼接：`NuGetPackageRoot` 在机器级 `NUGET_PACKAGES` 环境变量不带尾反斜杠时会拼出坏路径（`MSB3245`）。统一为追加反斜杠的写法，双分隔符对文件系统透明。
+
+### 🧹 质量 / Quality
+
+- **antd 6 迁移**：Alert 的废弃 `message` 属性改用 `title`（涉及 7 个组件 14 处），消除构建期 deprecation 告警。
+- **xUnit 规范**：`ProtocolConfigCardViewModelTests` 8 个用例 `.Wait()` → `async/await`（xUnit1031）；`UsersViewModelTests` 集合断言改 `Assert.Single`（xUnit2013）；`TrendSamplerTests` 3 个用例 `.GetAwaiter().GetResult()` → `async/await`（xUnit1031）。
+- **环境修复**：项目目录曾被低完整性标签（Low Mandatory Level）污染，导致从该目录启动的进程（testhost、node）以 `0xC0000142` 崩溃；已恢复为 Medium。删除根目录未入库的临时产物（`ui-shot-*.png`、`*.bak`、`NVIDIA Corporation` 空日志目录）。
+
+### 📝 文档 / Docs
+
+- 刷新测试 badge 与数量：`755` → `1507`（Vitest 763 + .NET/xUnit 744），口径与 `pnpm test` / `pnpm test:dotnet` 区分一致。
+
 ## [1.5.2] - 2026-11-26
 
 ### 🔧 修复 / Fixed：`probePsVersion` 执行器类型不匹配（TS 门禁自 2026-11-20 起为红）
