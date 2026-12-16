@@ -9,7 +9,7 @@
 ![Platform](https://img.shields.io/badge/platform-Windows-10%2F11-lightgrey)
 ![Electron](https://img.shields.io/badge/Electron-31-47848F)
 ![React](https://img.shields.io/badge/React-19-61DAFB)
-![Tests](https://img.shields.io/badge/tests-755%20passed-brightgreen)
+![Tests](https://img.shields.io/badge/tests-1507%20passed-brightgreen)
 
 </div>
 
@@ -65,7 +65,7 @@
 - **窗口风格化**：无边框 + 自定义标题栏 + Win11 Acrylic/Mica 磨砂材质
 - **三架构对齐**：x86 / x64 / arm64 逐架构单独打包（不做内嵌多架构的"胖"安装包）+ 产物 PE 头架构硬校验；x86 包经 `Sysnative` 使用原生 64 位 PowerShell，避免 32 位 PowerShell 的能力缺口
 - **体积优化**：依赖全部由 Vite 打包进 `out/`，故一律放 `devDependencies`（**不要**把 react/antd 搬回 `dependencies`，那会让 electron-builder 把整棵依赖树塞进 `app.asar`：实测 6.51 MiB → 147.9 MiB）；Electron 语言包只保留 `zh-CN` + `en-US`。合计 `Setup-x64` 96.5 → 69.2 MiB、`x64.msi` 106 → 79.0 MiB
-- **全面测试**：755 个单元测试（含注入防护、事务回滚、进程池排队/超时/崩溃、架构路径解析、100 并发压测）
+- **全面测试**：1507 个单元测试（Vitest 763 + .NET/xUnit 744；含注入防护、事务回滚、进程池排队/超时/崩溃、架构路径解析、100 并发压测）
 
 > 📸 截图 / Screenshots：**待补**。
 > 素材规格：应用窗口整图（≈1250×860）、浅色主题、**必须是有真实数据的画面**
