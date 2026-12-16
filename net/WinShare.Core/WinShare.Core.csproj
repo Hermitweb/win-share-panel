@@ -15,14 +15,18 @@
          csc 下 Runspace 实例成员（Initialize/Stop/SetSessionStateVariable 等）全部不可见，
          且 SDK 包自带一份夹带的 SMA ref，同名程序集冲突面无法用 ExcludeAssets 精去除。
          故：各包 ExcludeAssets=compile（runtime 流不变），显式 Reference 指向 runtime dll。 -->
-    <PackageReference Include="Microsoft.PowerShell.SDK" Version="7.5.0" ExcludeAssets="compile" />
-    <PackageReference Include="System.Management.Automation" Version="7.5.0" ExcludeAssets="compile" />
-    <PackageReference Include="Microsoft.PowerShell.Commands.Utility" Version="7.5.0" ExcludeAssets="compile" />
+    <PackageReference Include="Microsoft.PowerShell.SDK" Version="7.5.13" ExcludeAssets="compile" />
+    <PackageReference Include="System.Management.Automation" Version="7.5.13" ExcludeAssets="compile" />
+    <PackageReference Include="Microsoft.PowerShell.Commands.Utility" Version="7.5.13" ExcludeAssets="compile" />
+    <!-- NuGetPackageRoot 由 NuGet 设置：默认值以 \ 结尾（...\.nuget\packages\），
+         但机器级 NUGET_PACKAGES 环境变量往往不带尾反斜杠（如 E:\cache\nuget）。
+         若在这里裸拼 $(NuGetPackageRoot)xxx，后者会拼出 "E:\cache\nugetxxx" 的坏路径（MSB3245）。
+         统一改为 $(NuGetPackageRoot)\xxx：双分隔符对文件系统透明，两种来源都正确。 -->
     <Reference Include="System.Management.Automation">
-      <HintPath>$(NuGetPackageRoot)system.management.automation\7.5.0\runtimes\win\lib\net9.0\System.Management.Automation.dll</HintPath>
+      <HintPath>$(NuGetPackageRoot)\system.management.automation\7.5.13\runtimes\win\lib\net9.0\System.Management.Automation.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.PowerShell.Commands.Utility">
-      <HintPath>$(NuGetPackageRoot)microsoft.powershell.commands.utility\7.5.0\runtimes\win\lib\net9.0\Microsoft.PowerShell.Commands.Utility.dll</HintPath>
+      <HintPath>$(NuGetPackageRoot)\microsoft.powershell.commands.utility\7.5.13\runtimes\win\lib\net9.0\Microsoft.PowerShell.Commands.Utility.dll</HintPath>
     </Reference>
   </ItemGroup>
 
