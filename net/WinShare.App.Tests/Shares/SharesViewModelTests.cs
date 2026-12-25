@@ -318,7 +318,7 @@ public class SharesViewModelTests
         form.Name = "n"; form.Path = @"E:\n";
         var msg = await _vm.CreateShareAsync();
         Assert.Equal("功能所需的后台服务未就绪：请重启应用后重试；若持续出现请查看应用日志", msg);
-        Assert.Equal(0, _share.Created.Count);
+        Assert.Empty(_share.Created);
     }
 
     [Fact]

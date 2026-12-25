@@ -148,6 +148,11 @@ public class SessionsViewModelTests
     {
         var feedNoAdapter = new ContractSessionsDataFeed(() => null, () => null);
         Assert.Empty((await feedNoAdapter.GetAsync(Protocol.Nfs)).Sessions);
+
+        // 省略 adapters 参数时内部兜底为空工厂，不得 NRE
+        var feedDefault = new ContractSessionsDataFeed(() => null);
+        Assert.Empty((await feedDefault.GetAsync(Protocol.Nfs)).Sessions);
+        await Assert.ThrowsAsync<InvalidOperationException>(() => feedDefault.CloseSessionAsync(Protocol.Nfs, "n1"));
     }
 
     // ===== 间隔 / 倒计时 / 暂停（对齐 INTERVAL_OPTIONS + countdown + paused） =====
@@ -184,7 +189,7 @@ public class SessionsViewModelTests
 
     [Source("[Source: src/pages/Sessions.tsx paused=interval false（轮询停、倒计时照走）]")]
     [Fact]
-    public void 暂停_停轮询计时器_倒计时保持()
+    public async Task 暂停_停轮询计时器_倒计时保持()
     {
         var feed = new StubSessionsDataFeed();
         var cap = new TimerFactoryCapture();
@@ -192,7 +197,7 @@ public class SessionsViewModelTests
             feed,
             pollTimerFactory: cap.CreatePoll,
             countTimerFactory: cap.CreateCount);
-        vm.StartAsync().GetAwaiter().GetResult();
+        await vm.StartAsync();
         Assert.Equal(2, cap.Created.Count); // 轮询 + 倒计时
 
         vm.TogglePauseCommand.Execute(null);
@@ -221,7 +226,7 @@ public class SessionsViewModelTests
         var vm = new SessionsViewModel(feed);
         await vm.RefreshAsync();
         vm.SetSelectedSessions(new[] { "u1" });
-        Assert.Equal(1, vm.SelectedSessions.Count);
+        Assert.Single(vm.SelectedSessions);
 
         vm.ActiveProto = Protocol.Nfs;
         Assert.Empty(vm.SelectedSessions); // 已选清空

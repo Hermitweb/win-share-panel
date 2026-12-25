@@ -76,10 +76,10 @@ public class FirewallCardViewModelTests
     }
 
     [Fact]
-    public void 服务缺席_降级文案()
+    public async Task 服务缺席_降级文案()
     {
         var vm = new FirewallCardViewModel(null);
-        vm.ReloadAsync().Wait();
+        await vm.ReloadAsync();
         Assert.Equal("防火墙服务未注册（等待 Core 服务层实现）：组内规则不可读", vm.Error);
     }
 // ===== v2.2.0：被动端口非法不再静默无反馈（此前 return null——点了没反应） =====

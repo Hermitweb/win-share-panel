@@ -42,7 +42,7 @@ public sealed class ContractSessionsDataFeed : ISessionsDataFeed
         Func<IReadOnlyDictionary<Protocol, IProtocolAdapter>?>? adapters = null)
     {
         _smb = smb ?? throw new ArgumentNullException(nameof(smb));
-        _adapters = adapters;
+        _adapters = adapters ?? (() => null);
     }
 
     public async Task<SessionsData> GetAsync(Protocol proto)
