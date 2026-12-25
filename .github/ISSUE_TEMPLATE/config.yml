@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 🔒 报告安全漏洞 / Report a security vulnerability
+    url: https://github.com/Hermitweb/win-share-panel/security/advisories/new
+    about: 请勿在公开 Issue 中披露漏洞细节，使用私密漏洞报告。
+  - name: 📖 使用文档 / Documentation
+    url: https://github.com/Hermitweb/win-share-panel/blob/main/docs/README.md
+    about: 下载安装、双版本线、兼容性与开发文档导航。

@@ -1,0 +1,80 @@
+name: 🐛 缺陷报告 / Bug report
+description: 报告 WinShare Panel 的功能异常或界面问题
+title: '[Bug] '
+labels: ['bug']
+body:
+  - type: dropdown
+    id: edition
+    attributes:
+      label: 版本线 / Edition
+      description: 你使用的是哪一个版本？
+      options:
+        - WPF/.NET 版（2.3.x）
+        - Electron 版（1.5.x）
+        - 不确定 / Not sure
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 版本号 / Version
+      description: 应用「应用设置 → 关于」中显示的版本号
+      placeholder: '例如 2.3.2 / 1.5.3'
+    validations:
+      required: true
+  - type: dropdown
+    id: arch
+    attributes:
+      label: 架构 / Architecture
+      options:
+        - x64
+        - x86
+        - arm64
+        - 不确定 / Not sure
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: 操作系统 / Windows version
+      placeholder: '例如 Windows 11 专业版 26H2 (build 26200) / Windows Server 2022'
+    validations:
+      required: true
+  - type: input
+    id: protocol
+    attributes:
+      label: 涉及协议 / Protocol
+      placeholder: 'SMB / NFS / FTP / WebDAV / 用户权限 / 仪表盘 / 其他'
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: 问题描述 / What happened
+      description: 请描述实际现象与预期行为
+      placeholder: 发生了什么？你期望发生什么？
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤 / Steps to reproduce
+      placeholder: |
+        1. 打开 ...
+        2. 点击 ...
+        3. 出现 ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志与截图 / Logs & screenshots
+      description: 日志位于 `%APPDATA%\WinSharePanel\logs\app.log`。请先删除敏感信息（用户名、路径、口令等）再粘贴。
+      placeholder: 粘贴脱敏后的日志片段，或拖入截图
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我已搜索过现有 Issues，没有找到相同问题
+          required: true
+        - label: 我已确认使用的是官方 GitHub Releases 产物
+          required: true

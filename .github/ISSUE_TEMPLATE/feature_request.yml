@@ -1,0 +1,41 @@
+name: ✨ 功能建议 / Feature request
+description: 提出新功能或体验改进建议
+title: '[Feature] '
+labels: ['enhancement']
+body:
+  - type: dropdown
+    id: edition
+    attributes:
+      label: 版本线 / Edition
+      options:
+        - WPF/.NET 版（2.3.x）
+        - Electron 版（1.5.x）
+        - 两者都需要 / Both
+        - 不确定 / Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: 要解决的问题 / Problem
+      description: 你遇到了什么场景或痛点？
+      placeholder: 作为系统管理员，我在 ... 时很不方便，因为 ...
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: 期望的方案 / Proposed solution
+      placeholder: 希望界面/行为如何改进？
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 备选方案或替代工具 / Alternatives
+      placeholder: 目前你如何绕过这个问题？是否有其他工具可以借鉴？
+  - type: textarea
+    id: extra
+    attributes:
+      label: 补充信息 / Additional context
+      placeholder: 截图、示意图、相关协议/系统限制等

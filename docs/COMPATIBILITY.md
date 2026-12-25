@@ -1,7 +1,8 @@
 # WinShare Panel 系统兼容性矩阵（OS Compatibility Matrix）
 
-> 版本：v1.1.0 ｜ 更新：2026-10-09
+> 版本：Electron 1.5.x / WPF 2.3.x ｜ 更新：2026-12-25
 > 适配策略：**运行时功能探测（feature-driven），不按版本号硬编码**。
+> WPF 版安装器要求 Windows 10 1809+（build 17763+）；Electron 版支持 Windows 10 / 11。
 > 探测实现：`electron/services/system.ts → getOsInfo()`（单次 PowerShell 往返，进程内缓存）；
 > 应用内入口：设置页"系统环境"卡。
 

@@ -4,6 +4,35 @@
 
 ## [Unreleased]
 
+## [WPF 2.3.2] - 2026-12-25
+
+### 🔧 修复 / Fixed
+
+- **`ContractSessionsDataFeed` 潜在空引用**：`adapters` 参数省略（默认 `null`）时，字段仍被声明为
+  非空委托并在 NFS 会话查询/断开路径直接调用 `_adapters()`，会抛出 `NullReferenceException`。
+  构造时改为 `adapters ?? (() => null)` 兜底；新增回归断言：默认构造下 `GetAsync(Nfs)` 返回空、
+  `CloseSessionAsync(Nfs, …)` 抛 `InvalidOperationException` 而非 NRE。
+- **打开日志目录版本守卫阈值偏低**：`AppShell.OpenLogDirectory` 使用
+  `OperatingSystem.IsWindowsVersionAtLeast(10, 0, 17134)`，而 `Launcher.LaunchFolderPathAsync`
+  实际要求 Windows 10 1809（17763+），中途版本调用会抛异常并被静默吞掉导致按钮无反应。
+  阈值修正为 `17763`，同步更新注释，消除 CA1416 警告。
+
+### 🧹 质量 / Quality
+
+- 清理 4 处 xUnit 分析器警告：`SessionsViewModelTests` 异步用例 `.GetAwaiter().GetResult()` →
+  `async/await`、集合大小断言 → `Assert.Single`；`FirewallCardViewModelTests` `.Wait()` →
+  `async/await`；`SharesViewModelTests` `Assert.Equal(0, Count)` → `Assert.Empty`。
+
+### 📝 文档与展示 / Docs & Showcase
+
+- 重写 README：新增应用图标、CI/版本/测试徽章、快速下载入口、双版本线说明、界面截图（WPF 2.3.x
+  本机实测，放在 `docs/screenshots/`）、安装包对照表、完整目录结构与文档索引；修正 TypeScript
+  版本、Electron 打包产物说明、更新检查机制等过时描述。
+- 新增 `docs/README.md`（文档导航）、`CONTRIBUTING.md`（贡献与发版流程）、`SECURITY.md`
+  （安全策略与漏洞报告）、`.github/ISSUE_TEMPLATE/`（Bug/Feature 模板）。
+- 更新 `docs/COMPATIBILITY.md`、`docs/DEVELOPMENT.md`、`docs/deploy-windows.md` 的版本/日期与
+  WPF 系统门槛说明；`docs/audit/README.md` 刷新当前测试基线（Vitest 763 + .NET 744）。
+
 ## [1.5.3] - 2026-12-17
 
 ### 🔒 安全 / Security

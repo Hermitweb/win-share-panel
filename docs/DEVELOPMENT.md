@@ -1,7 +1,11 @@
 # WinShare Panel 开发文档
 
 > Windows 多协议文件共享控制面板（SMB / NFS / FTP / WebDAV）
-> 版本：v1.1.0  |  更新日期：2026-10-09
+> 版本：Electron 1.5.x 主线文档 ｜ 更新日期：2026-12-25
+>
+> 📌 说明：本文档以 **Electron 版（1.5.x）** 为主要描述对象。仓库同时维护 **WPF/.NET 10 主线
+> （2.3.x）**，位于 `net/`，其设计约定见根目录 [README.md](../README.md) 与源码注释；完整文档
+> 导航见 [docs/README.md](./README.md)。两线共享 PowerShell 进程池、兼容性矩阵与 UI 设计规范。
 
 ---
 

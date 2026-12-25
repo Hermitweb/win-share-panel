@@ -1,6 +1,7 @@
-# Windows 平台安装与运行配置指南（WPF 版 2.2.0+）
+# Windows 平台安装与运行配置指南（WPF 版 2.3.x）
 
-> 适用：WinShare Panel WPF 版（`net/WinShare.App`）。Electron 版已冻结不再维护。
+> 适用：WinShare Panel WPF 版（`net/WinShare.App`，当前 2.3.x 主线）。
+> Electron 版（1.5.x）的安装与运行说明见根目录 [README.md](../README.md) 与 [DEVELOPMENT.md](./DEVELOPMENT.md)。
 
 ## 一、安装阶段
 
@@ -17,7 +18,7 @@
 - 同架构重装/升级共用同一卸载项（稳定 AppId）；跨架构覆盖安装由 Windows 语义自然处理。
 - **静默安装**（批量部署）：
   ```
-  WinShare.Panel-2.2.0-Setup-x64.exe /VERYSILENT /SUPPRESSMSGBOXES /DIR="D:\WinShare" /TASKS="desktopicon,autostart,addpath"
+  WinShare.Panel-2.3.2-Setup-x64.exe /VERYSILENT /SUPPRESSMSGBOXES /DIR="D:\WinShare" /TASKS="desktopicon,autostart,addpath"
   ```
   `/TASKS` 可选 `desktopicon`（桌面快捷方式）、`autostart`（开机自启）、`addpath`（加入 PATH）；`*` 表示全部。
 
